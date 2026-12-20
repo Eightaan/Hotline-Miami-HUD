@@ -106,6 +106,7 @@ if RequiredScript == "lib/managers/hud/newhudstatsscreen" then
 	end)
 
 	local loot_count = HMH:GetOption("loot_count")
+	local gage_packages_spawned = false
 	Hooks:OverrideFunction(HUDStatsScreen, "recreate_left", function(self)
 		self._left:clear()
 		self._left:bitmap({
@@ -309,16 +310,7 @@ if RequiredScript == "lib/managers/hud/newhudstatsscreen" then
 			text = accuracy 
 		}), 0)
 
-		local current_level_id = managers.job:current_level_id()
-		local excluded_levels = {
-			chill_combat = true,
-			chill = true,
-			haunted = true,
-			hvh = true,
-			nmh = true
-		}
-
-		if not excluded_levels[current_level_id] then
+		if gage_packages_spawned then
 			local stars = managers.job:current_difficulty_stars()
 			local gage, max_units, remaining = managers.gage_assignment, math.min((stars + 1) * 2, 10), 0
 			if gage and gage._spawned_units then
@@ -602,6 +594,10 @@ if RequiredScript == "lib/managers/hud/newhudstatsscreen" then
 			loot_panel:set_size(placer:most_rightbottom())
 			loot_panel:set_leftbottom(0, self._left:h() - 16)
 		end
+	end)
+
+	Hooks:PostHook(ElementSpawnGageAssignment, "init", "HMH_ElementSpawnGageAssignment_init", function(...)
+		gage_packages_spawned = true
 	end)
 
 	Hooks:OverrideFunction(HUDStatsScreen, "recreate_right", function(self)
