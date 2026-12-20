@@ -14,7 +14,7 @@
 
 		<group hook_id="lib/">
 			<group :hook_id="setups/">
-				<post :hook_id="GameSetup" :script_path="LootCounter.lua"/>
+				<post :hook_id="gamesetup" :script_path="LootCounter.lua"/>
 				<post :hook_id="setup" :script_path="LoadTextures.lua"/>
 			</group>
 			
